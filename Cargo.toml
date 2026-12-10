@@ -1,0 +1,28 @@
+[package]
+name = "tidymatch"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+name = "_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+arrow-array = "60"
+arrow-buffer = "60"
+arrow-cast = "60"
+arrow-schema = "60"
+mimalloc = "0.1.52"
+numpy = "0.30"
+pyo3 = { version = "0.30", features = ["abi3-py311"] }
+pyo3-arrow = "0.21"
+rapidfuzz = "0.5"
+rayon = "1.12"
+unicode-normalization = "0.1"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

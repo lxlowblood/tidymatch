@@ -1,0 +1,88 @@
+[project]
+name = "tidymatch"
+version = "0.1.0"
+description = "Fuzzy deduplication and record linkage at million-row scale for pandas, Polars and Arrow, written in Rust"
+readme = "README.md"
+authors = [{ name = "lxlowblood" }]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["dedupe", "deduplication", "fuzzy-matching", "record-linkage", "entity-resolution", "polars", "pandas", "arrow", "rust"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+pandas = [
+    "pandas>=2.2.2",
+    "pyarrow>=16",
+]
+polars = [
+    "polars>=1.0",
+]
+pyarrow = [
+    "pyarrow>=16",
+]
+
+[project.urls]
+Repository = "https://github.com/lxlowblood/tidymatch"
+Documentation = "https://lxlowblood.github.io/tidymatch/"
+
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+python-source = "python"
+module-name = "tidymatch._core"
+features = ["pyo3/extension-module"]
+
+[tool.uv]
+# Rebuild the Rust extension whenever its sources change.
+cache-keys = [{ file = "pyproject.toml" }, { file = "Cargo.toml" }, { file = "src/**/*.rs" }]
+
+[dependency-groups]
+dev = [
+    "maturin>=1.9",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "rapidfuzz>=3.14",
+    "ruff>=0.17.6",
+]
+docs = [
+    "zensical>=0.1.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PL", "PT"]
+# Matching functions take many keyword-only tuning knobs.
+ignore = ["PLR0913"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]
+"benchmarks/**" = ["PLR2004", "T201"]
+
+[tool.pyright]
+include = ["python"]
+typeCheckingMode = "strict"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff.lint.isort]
+known-first-party = ["tidymatch"]

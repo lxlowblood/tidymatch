@@ -95,6 +95,9 @@ def _table(data: Any) -> Any:
         return pa.Table.from_pandas(data, preserve_index=False)
     if hasattr(data, "__arrow_c_stream__") or hasattr(data, "__arrow_c_array__"):
         return data
+    if module.startswith("polars") and hasattr(data, "to_arrow"):
+        # Older Polars releases export Arrow only through to_arrow().
+        return data.to_arrow()
     if module.startswith("polars") and hasattr(data, "collect"):
         msg = "tidymatch needs a materialized table: call .collect() on the LazyFrame first"
         raise TypeError(msg)

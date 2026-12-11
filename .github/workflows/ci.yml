@@ -43,7 +43,7 @@ jobs:
       - run: uv run pytest
       - run: cargo test --lib
         env:
-          PYO3_PYTHON: ${{ runner.os == 'Windows' && '.venv\Scripts\python.exe' || '.venv/bin/python' }}
+          PYO3_PYTHON: ${{ runner.os == 'Windows' && format('{0}\.venv\Scripts\python.exe', github.workspace) || format('{0}/.venv/bin/python', github.workspace) }}
 
   test-lowest:
     runs-on: ubuntu-latest

@@ -1,6 +1,6 @@
 [project]
 name = "tidymatch"
-version = "0.1.0"
+version = "0.1.1"
 description = "Fuzzy deduplication and record linkage at million-row scale for pandas, Polars and Arrow, written in Rust"
 readme = "README.md"
 authors = [{ name = "lxlowblood" }]

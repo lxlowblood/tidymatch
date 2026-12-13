@@ -36,6 +36,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: py${{ matrix.python }}
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python }}
